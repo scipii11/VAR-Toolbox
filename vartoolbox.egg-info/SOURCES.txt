@@ -1,0 +1,17 @@
+LICENSE
+README.md
+pyproject.toml
+./scr/__init__.py
+./scr/auxiliary/__init__.py
+./scr/stats/__init__.py
+./scr/utils/__init__.py
+scr/__init__.py
+scr/auxiliary/__init__.py
+scr/stats/__init__.py
+scr/utils/__init__.py
+scr/var/__init__.py
+vartoolbox.egg-info/PKG-INFO
+vartoolbox.egg-info/SOURCES.txt
+vartoolbox.egg-info/dependency_links.txt
+vartoolbox.egg-info/requires.txt
+vartoolbox.egg-info/top_level.txt

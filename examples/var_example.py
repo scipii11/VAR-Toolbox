@@ -107,37 +107,28 @@ def main():
     print(f"   Impulse response tensor shape: {irf_tensor.shape}")
     print(f"\n   Estimated B matrix:\n{B_matrix}")
     
-    # Step 4: Visualize Impulse Response Functions
-    print("\n4. Plotting Impulse Response Functions...")
+    # Step 5: Visualize Variance Decomposition
+    print("\n5. Plotting Forecast Error Variance Decomposition...")
+    
+    from vartoolbox.var import VARvdplot
     
     var_names = ['Y1', 'Y2', 'Y3']
+    VARvdplot(VAR, var_names=var_names)
+    print("   - Variance decomposition plots displayed")
+    
+    # Step 6: Visualize Impulse Response Functions
+    print("\n6. Plotting Impulse Response Functions...")
+    
+    from vartoolbox.var import VARirplot
+    
     steps = irf_tensor.shape[0]
     horizon = np.arange(steps)
     
-    fig, axes = plt.subplots(n_vars, n_vars, figsize=(12, 10))
-    fig.suptitle('Impulse Response Functions', fontsize=14, fontweight='bold')
+    VARirplot(VAR, var_names=var_names)
+    print("   - Impulse response plots displayed")
     
-    for i in range(n_vars):  # Response variable
-        for j in range(n_vars):  # Shock variable
-            ax = axes[i, j]
-            ax.plot(horizon, irf_tensor[:, i, j], 'b-', linewidth=2, label=f'IRF')
-            ax.axhline(y=0, color='k', linestyle='--', linewidth=0.5)
-            ax.set_title(f'Response of {var_names[i]} to shock in {var_names[j]}')
-            ax.grid(True, alpha=0.3)
-            ax.set_xlabel('Periods')
-            ax.set_ylabel('Response')
-            
-            if i == 0:
-                ax.set_title(f'Shock: {var_names[j]}', fontweight='bold')
-            if j == 0:
-                ax.set_ylabel(f'{var_names[i]}')
-    
-    plt.tight_layout()
-    plt.savefig('impulse_responses.png', dpi=150, bbox_inches='tight')
-    print("   - Saved plot to 'impulse_responses.png'")
-    
-    # Step 5: Print summary statistics
-    print("\n5. Summary Statistics:")
+    # Step 7: Print summary statistics
+    print("\n7. Summary Statistics:")
     print("-" * 60)
     print(f"Model: VAR({var_lags})")
     print(f"Sample size: {n_samples}")
