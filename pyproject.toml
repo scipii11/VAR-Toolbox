@@ -1,0 +1,75 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vartoolbox"
+version = "4.0.0"
+description = "A Python library for Vector Autoregression (VAR) analysis - Python port of the MATLAB VAR Toolbox by Ambrogio Cesa-Bianchi"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "Ambrogio Cesa-Bianchi", email = "ambrogiocesabianchi@gmail.com"}
+]
+maintainers = [
+    {name = "Ambrogio Cesa-Bianchi", email = "ambrogiocesabianchi@gmail.com"}
+]
+keywords = [
+    "var",
+    "vector autoregression",
+    "econometrics",
+    "time series",
+    "impulse response",
+    "macroeconomics"
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Financial and Insurance Industry",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Mathematics",
+    "Topic :: Office/Business :: Financial :: Investment",
+]
+requires-python = ">=3.8"
+dependencies = [
+    "numpy>=1.20",
+    "scipy>=1.7",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=6.0",
+    "pytest-cov>=2.0",
+    "black>=22.0",
+    "flake8>=4.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/ambroces/vartoolbox"
+Repository = "https://github.com/ambroces/vartoolbox.git"
+Issues = "https://github.com/ambroces/vartoolbox/issues"
+Documentation = "https://github.com/ambroces/vartoolbox#readme"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["scr*"]
+
+[tool.setuptools.package-dir]
+"" = "."
+"scr.var" = "scr/var"
+
+[tool.black]
+line-length = 88
+target-version = ["py38", "py39", "py310", "py311", "py312"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
+python_functions = "test_*"
